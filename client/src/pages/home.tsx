@@ -189,23 +189,21 @@ export default function Home() {
           <h2 className="text-2xl font-bold text-white mb-6">인기 아티스트</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
             {artists?.slice(0, 6).map((artist: Artist) => (
-              <Card 
-                key={artist.id} 
-                className="bg-gray-800 border-gray-700 hover:border-primary-500 transition-colors cursor-pointer"
-                onClick={() => setSelectedArtist(artist.id.toString())}
-              >
-                <CardContent className="p-4 text-center">
-                  <div className="w-16 h-16 bg-gradient-to-br from-primary-500 to-pink-500 rounded-full mx-auto mb-3 flex items-center justify-center">
-                    <Music className="h-8 w-8 text-white" />
-                  </div>
-                  <h3 className="font-medium text-white text-sm">
-                    {artist.name}
-                  </h3>
-                  <p className="text-xs text-gray-400 mt-1">
-                    {artist.genre}
-                  </p>
-                </CardContent>
-              </Card>
+              <Link href={`/artist/${artist.id}`} key={artist.id}>
+                <Card className="bg-gray-800 border-gray-700 hover:border-primary-500 transition-colors cursor-pointer">
+                  <CardContent className="p-4 text-center">
+                    <div className="w-16 h-16 bg-gradient-to-br from-primary-500 to-pink-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+                      <Music className="h-8 w-8 text-white" />
+                    </div>
+                    <h3 className="font-medium text-white text-sm">
+                      {artist.name}
+                    </h3>
+                    <p className="text-xs text-gray-400 mt-1">
+                      {artist.genre}
+                    </p>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
         </div>

@@ -101,6 +101,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get('/api/artists/:id', async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const artist = await storage.getArtist(id);
+      if (!artist) {
+        return res.status(404).json({ message: "Artist not found" });
+      }
+      res.json(artist);
+    } catch (error) {
+      console.error("Error fetching artist:", error);
+      res.status(500).json({ message: "Failed to fetch artist" });
+    }
+  });
+
   app.delete('/api/artists/:id', isAuthenticated, isAdmin, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
@@ -109,6 +123,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error deleting artist:", error);
       res.status(400).json({ message: "Failed to delete artist" });
+    }
+  });
+
+  // Artist videos route
+  app.get('/api/artists/:id/videos', async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const videos = await storage.getVideosByArtist(id);
+      res.json(videos);
+    } catch (error) {
+      console.error("Error fetching artist videos:", error);
+      res.status(500).json({ message: "Failed to fetch artist videos" });
     }
   });
 

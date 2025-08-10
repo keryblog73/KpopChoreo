@@ -176,6 +176,48 @@ export class DatabaseStorage implements IStorage {
       .where(eq(videos.id, videoId));
   }
 
+  async getVideosByArtist(artistId: number): Promise<(Video & { artist: Artist; uploader: User })[]> {
+    return await db
+      .select({
+        id: videos.id,
+        title: videos.title,
+        description: videos.description,
+        filePath: videos.filePath,
+        thumbnailUrl: videos.thumbnailUrl,
+        duration: videos.duration,
+        bpm: videos.bpm,
+        practiceCount: videos.practiceCount,
+        uploaderId: videos.uploaderId,
+        artistId: videos.artistId,
+        createdAt: videos.createdAt,
+        updatedAt: videos.updatedAt,
+        artist: {
+          id: artists.id,
+          name: artists.name,
+          genre: artists.genre,
+          description: artists.description,
+          profileImageUrl: artists.profileImageUrl,
+          createdAt: artists.createdAt,
+          updatedAt: artists.updatedAt,
+        },
+        uploader: {
+          id: users.id,
+          email: users.email,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          profileImageUrl: users.profileImageUrl,
+          role: users.role,
+          createdAt: users.createdAt,
+          updatedAt: users.updatedAt,
+        },
+      })
+      .from(videos)
+      .innerJoin(artists, eq(videos.artistId, artists.id))
+      .innerJoin(users, eq(videos.uploaderId, users.id))
+      .where(eq(videos.artistId, artistId))
+      .orderBy(desc(videos.createdAt));
+  }
+
   // Practice section operations
   async getVideoSections(videoId: number): Promise<PracticeSection[]> {
     return await db

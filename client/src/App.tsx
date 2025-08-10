@@ -8,6 +8,7 @@ import Landing from "@/pages/landing";
 import Home from "@/pages/home";
 import Practice from "@/pages/practice";
 import Admin from "@/pages/admin";
+import ArtistPage from "@/pages/artist";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -24,6 +25,7 @@ function Router() {
         <>
           <Route path="/" component={Home} />
           <Route path="/practice/:id" component={Practice} />
+          <Route path="/artist/:artistId" component={ArtistPage} />
           <Route path="/admin" component={Admin} />
           <Route component={NotFound} />
         </>
